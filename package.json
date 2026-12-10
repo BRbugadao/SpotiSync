@@ -1,3 +1,4 @@
+
 {
   "name": "spotisync",
   "productName": "SpotiSync",
@@ -38,6 +39,7 @@
     "appId": "com.spotisync.desktop",
     "productName": "SpotiSync",
     "asar": true,
+    "publish": null,
     "directories": {
       "output": "release"
     },
