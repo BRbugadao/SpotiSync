@@ -1,0 +1,78 @@
+{
+  "name": "spotisync",
+  "productName": "SpotiSync",
+  "version": "1.0.0",
+  "description": "Player companion with synchronized music videos and lyrics for Spotify.",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "BRbugadao",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "tsc -b && vite build",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --win nsis",
+    "dist:dir": "npm run build && electron-builder --win dir",
+    "dist:portable": "npm run build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.89.0",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "concurrently": "10.1.0",
+    "electron": "45.6.2",
+    "electron-builder": "26.0.12",
+    "typescript": "7.0.2",
+    "wait-on": "9.5.1"
+  },
+  "build": {
+    "appId": "com.spotisync.desktop",
+    "productName": "SpotiSync",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!node_modules/.cache/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "src/videoLyricsBridge.js",
+        "to": "spotiSyncBridge.js"
+      },
+      {
+        "from": "installer/install-spicetify.ps1",
+        "to": "install-spicetify.ps1"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "SpotiSync-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SpotiSync",
+      "runAfterFinish": true,
+      "include": "installer/installer.nsh"
+    }
+  }
+}

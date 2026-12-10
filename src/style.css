@@ -1,0 +1,1228 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f5f5f5;
+  background: #080a0d;
+  font-synthesis: none;
+  font-weight: 400;
+  font-smooth: always;
+  --green: #1ed760;
+  --muted: #a7a7a7;
+  --panel: #121212;
+  --line: #292929;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #080a0d;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* APP FRAME */
+
+.shell {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: clamp(10px, 1.35vw, 20px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: clamp(9px, 1.1vh, 15px);
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brandIcon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #06130b;
+}
+
+.brandIcon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.brand b {
+  display: block;
+  font: 700 13px 'Space Grotesk', sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.brand small {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: #777;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a7a7a7;
+  font-size: 10px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 9px #1ed76080;
+}
+
+/* CURRENT TRACK */
+
+.trackbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 12px;
+  background: #171717;
+  border: 1px solid #242424;
+  border-radius: 10px;
+}
+
+.cover {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: #242424;
+  color: var(--green);
+}
+
+.trackmeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.trackmeta b,
+.trackmeta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackmeta b {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.trackmeta span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.playing {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* MAIN GRID */
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(260px, 0.92fr);
+  gap: clamp(10px, 1.3vw, 18px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.leftColumn {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(9px, 1.2vh, 15px);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* PANELS */
+
+.videoPanel,
+.lyricsPanel,
+.spotifyControls {
+  min-width: 0;
+  min-height: 0;
+  background: var(--panel);
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.videoPanel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(11px, 1.2vw, 17px);
+  overflow: hidden;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 9px;
+  margin-bottom: 12px;
+  min-height: 20px;
+}
+
+.sectionTitle > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font: 600 11px 'Space Grotesk', sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.sectionTitle svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.lyricStatus {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #777;
+  font-size: 9px;
+  text-align: right;
+}
+
+.subtle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0 5px 7px;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.subtle:hover {
+  color: var(--green);
+}
+
+/* VIDEO */
+
+.video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #050505;
+  overflow: hidden;
+}
+
+.youtubeMount,
+.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.videoEmpty {
+  width: 100%;
+  flex: 1;
+  min-height: 130px;
+  border-radius: 8px;
+  background: #181818;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #777;
+  text-align: center;
+  padding: 18px;
+}
+
+.videoEmpty svg {
+  color: var(--green);
+}
+
+.videoEmpty b {
+  color: #ddd;
+  font-size: 13px;
+}
+
+.videoEmpty span,
+.videoEmpty a {
+  font-size: 11px;
+}
+
+.videoEmpty a {
+  color: var(--green);
+}
+
+.videoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  margin-top: 9px;
+}
+
+.videoInfo b,
+.videoInfo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.videoInfo b {
+  color: #eee;
+  font-size: 11px;
+}
+
+.videoInfo span {
+  color: #777;
+  font-size: 9px;
+}
+
+/* SPOTIFY CONTROLS PANEL */
+
+.spotifyControls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 13px;
+}
+
+.controlsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+}
+
+.controlsTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ddd;
+  font: 600 10px 'Space Grotesk', sans-serif;
+  letter-spacing: 1px;
+}
+
+.controlsTitle svg {
+  color: var(--green);
+}
+
+/* SPOTIFY TRANSPORT BUTTONS */
+
+.spotifyTransport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 25px);
+  min-height: 42px;
+}
+
+.spotifyIconButton {
+  position: relative;
+  width: 30px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #b3b3b3;
+  cursor: pointer;
+  transition: color .15s, transform .15s;
+}
+
+.spotifyIconButton:hover {
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.spotifyIconButton:active {
+  transform: scale(.94);
+}
+
+.spotifyIconButton.spotifyActive {
+  color: var(--green);
+}
+
+.spotifyIconButton.spotifyActive::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--green);
+  transform: translateX(-50%);
+}
+
+.spotifyPlayButton {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 0 2px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #080808;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+
+.spotifyPlayButton:hover {
+  transform: scale(1.07);
+  background: #f0f0f0;
+}
+
+.spotifyPlayButton:active {
+  transform: scale(.96);
+}
+
+.smartShuffleButton {
+  margin-left: 2px;
+}
+
+/* PROGRESS BAR */
+
+.progressControls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.progressControls span {
+  min-width: 31px;
+  color: #a7a7a7;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressControls span:last-child {
+  text-align: right;
+}
+
+.progressControls input {
+  --progress: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  border-radius: 10px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #5e5e5e;
+  cursor: pointer;
+}
+
+.progressControls input::-webkit-slider-thumb {
+  width: 11px;
+  height: 11px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.progressControls:hover input::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.progressControls input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+}
+
+.progressControls:hover input::-moz-range-thumb {
+  opacity: 1;
+}
+
+.progressControls input:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+/* SHUFFLE STATUS */
+
+.shuffleNote {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 18px;
+  padding-top: 5px;
+  border-top: 1px solid #292929;
+  color: #888;
+  font-size: 9px;
+}
+
+.shuffleNote svg {
+  flex: 0 0 auto;
+  color: var(--green);
+}
+
+/* SYNC SETTINGS */
+
+.syncDetails {
+  padding-top: 7px;
+  border-top: 1px solid #292929;
+}
+
+.syncDetails summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #888;
+  font-size: 10px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.syncDetails summary::-webkit-details-marker {
+  display: none;
+}
+
+.syncDetails summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 15px;
+}
+
+.syncDetails[open] summary::after {
+  content: '−';
+}
+
+.syncDetails summary:hover {
+  color: var(--green);
+}
+
+.syncDetails summary svg {
+  color: var(--green);
+}
+
+.syncSettings {
+  margin-top: 10px;
+}
+
+.syncSettings label {
+  display: block;
+  color: #aaa;
+  font-size: 10px;
+}
+
+.videoInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.videoInput input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  outline: none;
+  background: #080808;
+  color: #eee;
+}
+
+.videoInput input:focus {
+  border-color: var(--green);
+}
+
+.videoInput span,
+.syncSettings small {
+  color: #888;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.syncSettings small {
+  display: block;
+  margin-top: 6px;
+  white-space: normal;
+  line-height: 1.4;
+}
+
+/* LYRICS PANEL */
+
+.lyricsPanel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(11px, 1.2vw, 17px);
+  overflow: hidden;
+}
+
+.lyricsPanel .sectionTitle {
+  flex: 0 0 auto;
+}
+
+.lyrics {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(13px, 2vh, 22px);
+  padding: 14px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+.lyrics p {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: center;
+  font: 600 clamp(13px, 1.2vw, 17px) 'Space Grotesk', sans-serif;
+  line-height: 1.45;
+  color: #686868;
+  transition: color .2s, font-size .2s;
+}
+
+.lyrics p.past {
+  color: #999;
+}
+
+.lyrics p.active {
+  color: var(--green);
+  font-size: clamp(16px, 1.5vw, 21px);
+  text-shadow: 0 0 20px #1ed76025;
+}
+
+.lyricsEmpty {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #888;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.lyricsEmpty svg {
+  color: var(--green);
+}
+
+.offset {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 7px;
+  padding-top: 10px;
+  border-top: 1px solid #292929;
+  color: #888;
+  font-size: 9px;
+}
+
+.offset span {
+  color: #666;
+}
+
+/* FOOTER */
+
+footer {
+  min-height: 12px;
+  color: #555;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: .2px;
+}
+
+/* SCROLLBARS */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #454545 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: #454545;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* SMALLER DESKTOP WINDOWS */
+
+@media (max-height: 720px) {
+  .shell {
+    gap: 7px;
+    padding: 9px 12px;
+  }
+
+  .appHeader {
+    min-height: 29px;
+  }
+
+  .brandIcon {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+  }
+
+  .trackbar {
+    padding: 6px 10px;
+  }
+
+  .cover {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .videoPanel,
+  .lyricsPanel {
+    padding: 10px;
+  }
+
+  .spotifyControls {
+    gap: 6px;
+    padding: 8px 11px;
+  }
+
+  .spotifyTransport {
+    min-height: 35px;
+  }
+
+  .spotifyPlayButton {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .sectionTitle {
+    margin-bottom: 8px;
+  }
+
+  .lyrics {
+    gap: 11px;
+    padding: 8px 5px;
+  }
+
+  .lyrics p {
+    font-size: 13px;
+  }
+
+  .lyrics p.active {
+    font-size: 16px;
+  }
+}
+
+/* NARROW WINDOW */
+
+@media (max-width: 800px) {
+  html,
+  body,
+  #root {
+    overflow: auto;
+  }
+
+  .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  .leftColumn {
+    overflow: visible;
+  }
+
+  .videoPanel {
+    min-height: 0;
+  }
+
+  .lyricsPanel {
+    min-height: 380px;
+  }
+
+  .lyrics {
+    min-height: 250px;
+  }
+
+  footer {
+    padding: 8px 0;
+  }
+}
+
+/* VERY SMALL WINDOW */
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 9px;
+  }
+
+  .connection {
+    font-size: 8px;
+  }
+
+  .brand b {
+    font-size: 11px;
+  }
+
+  .brand small {
+    font-size: 7px;
+  }
+
+  .trackmeta b {
+    font-size: 11px;
+  }
+
+  .trackmeta span {
+    font-size: 9px;
+  }
+
+  .playing {
+    font-size: 8px;
+  }
+
+  .spotifyTransport {
+    gap: 13px;
+  }
+
+  .spotifyIconButton {
+    width: 27px;
+  }
+}
+
+/* =========================================================
+   SPOTIFY-INSPIRED VISUAL REFRESH
+   Presentation only: keeps the existing React structure,
+   selectors, controls, and event handlers untouched.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --green: #1ed760;
+  --green-soft: #1ed760;
+  --muted: #a7a7a7;
+  --panel: #121212;
+  --line: rgba(255,255,255,.075);
+  --surface: #181818;
+  --surface-hover: #222;
+}
+
+html, body, #root {
+  background: #000;
+}
+
+body {
+  color: #f7f7f7;
+  background:
+    radial-gradient(ellipse at 14% -18%, rgba(30,215,96,.075), transparent 42%),
+    #000;
+}
+
+button, input { font-family: inherit; }
+button { transition: color .18s ease, background .18s ease, transform .18s ease, border-color .18s ease, opacity .18s ease; }
+
+.shell {
+  max-width: 1920px;
+  padding: clamp(14px, 1.65vw, 26px) clamp(16px, 2.15vw, 34px) clamp(10px, 1.1vw, 18px);
+  gap: clamp(12px, 1.35vh, 18px);
+}
+
+.appHeader { min-height: 42px; }
+.brand { gap: 12px; }
+.brandIcon {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+  background: var(--green);
+  box-shadow: 0 5px 22px rgba(30,215,96,.15);
+}
+.brandIcon svg { width: 20px; height: 20px; }
+.brand b {
+  font-size: 13px;
+  letter-spacing: .9px;
+  font-family: 'DM Sans', sans-serif;
+}
+.brand small {
+  margin-top: 3px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 1.45px;
+}
+.connection {
+  gap: 9px;
+  color: #929292;
+  font-size: 9px;
+  letter-spacing: 1.15px;
+}
+.dot { box-shadow: 0 0 12px rgba(30,215,96,.5); }
+
+.trackbar {
+  min-height: 66px;
+  gap: 14px;
+  padding: 10px 15px;
+  background: linear-gradient(105deg, #191919, #141414 70%);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 13px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.16);
+}
+.cover {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+  border-radius: 8px;
+  background: #252525;
+  color: var(--green);
+}
+.trackmeta { gap: 4px; }
+.trackmeta b { font-size: 13px; font-weight: 700; letter-spacing: -.15px; }
+.trackmeta span { color: #a0a0a0; font-size: 11px; }
+.playing {
+  gap: 8px;
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .9px;
+}
+
+.content {
+  grid-template-columns: minmax(0, 1.62fr) minmax(300px, .94fr);
+  gap: clamp(13px, 1.55vw, 22px);
+}
+.leftColumn { gap: clamp(11px, 1.4vh, 17px); }
+.videoPanel, .lyricsPanel, .spotifyControls {
+  background: rgba(18,18,18,.96);
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 15px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.18);
+}
+.videoPanel, .lyricsPanel {
+  padding: clamp(14px, 1.45vw, 20px);
+}
+.sectionTitle {
+  margin-bottom: 14px;
+  min-height: 22px;
+}
+.sectionTitle > span:first-child {
+  gap: 9px;
+  color: #f2f2f2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.05px;
+}
+.sectionTitle svg { color: var(--green); }
+.lyricStatus {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: .1px;
+}
+.subtle {
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  color: #b3b3b3;
+  font-size: 10px;
+}
+.subtle:hover {
+  color: #fff;
+  background: #252525;
+  border-color: rgba(255,255,255,.06);
+}
+
+.video {
+  border-radius: 10px;
+  background: #050505;
+  box-shadow: 0 8px 26px rgba(0,0,0,.24);
+}
+.videoEmpty {
+  border: 1px dashed rgba(255,255,255,.1);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #1b1b1b, #141414);
+  color: #858585;
+}
+.videoEmpty svg { color: #777; }
+.videoEmpty b { color: #ededed; font-size: 13px; }
+.videoEmpty span, .videoEmpty a { font-size: 11px; }
+.videoEmpty a { color: var(--green); text-decoration: none; }
+.videoEmpty a:hover { text-decoration: underline; }
+.videoInfo { margin-top: 11px; gap: 4px; }
+.videoInfo b { color: #ededed; font-size: 11px; }
+.videoInfo span { color: #777; font-size: 10px; }
+
+.spotifyControls {
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(145deg, #171717, #111);
+}
+.controlsHeader { min-height: 20px; }
+.controlsTitle {
+  gap: 8px;
+  color: #dedede;
+  font-size: 10px;
+  letter-spacing: .95px;
+}
+.spotifyTransport {
+  gap: clamp(17px, 2.2vw, 30px);
+  min-height: 48px;
+}
+.spotifyIconButton {
+  width: 34px;
+  height: 36px;
+  color: #b3b3b3;
+}
+.spotifyIconButton:hover { color: #fff; transform: scale(1.1); }
+.spotifyIconButton.spotifyActive { color: var(--green); }
+.spotifyPlayButton {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+  background: #f7f7f7;
+  color: #080808;
+}
+.spotifyPlayButton:hover { background: var(--green); transform: scale(1.06); }
+.progressControls { gap: 11px; }
+.progressControls span {
+  min-width: 34px;
+  color: #9b9b9b;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.progressControls input {
+  height: 4px;
+  background: #535353;
+}
+.progressControls input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+}
+.shuffleNote {
+  min-height: 21px;
+  padding-top: 7px;
+  border-top-color: rgba(255,255,255,.07);
+  color: #929292;
+  font-size: 10px;
+}
+.syncDetails {
+  padding-top: 8px;
+  border-top-color: rgba(255,255,255,.07);
+}
+.syncDetails summary {
+  color: #a0a0a0;
+  font-size: 10px;
+  padding: 2px 0;
+}
+.syncDetails summary:hover { color: #fff; }
+.syncSettings { margin-top: 13px; }
+.syncSettings label { color: #c3c3c3; font-size: 10px; }
+.videoInput input {
+  padding: 9px 11px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: #090909;
+  color: #f4f4f4;
+}
+.videoInput input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(30,215,96,.12);
+}
+.videoInput span, .syncSettings small { color: #858585; }
+
+.lyricsPanel { padding-bottom: 13px; }
+.lyrics {
+  gap: clamp(16px, 2.1vh, 25px);
+  padding: 18px 12px;
+  scrollbar-color: #414141 transparent;
+}
+.lyrics p {
+  color: #686868;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -.2px;
+  transition: color .25s ease, transform .25s ease, opacity .25s ease;
+}
+.lyrics p.past { color: #8c8c8c; }
+.lyrics p.active {
+  color: #fff;
+  font-size: clamp(17px, 1.42vw, 21px);
+  font-weight: 700;
+  text-shadow: none;
+  transform: scale(1.015);
+}
+.lyricsEmpty {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.lyricsEmpty svg { color: #777; }
+.offset {
+  gap: 6px 9px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top-color: rgba(255,255,255,.07);
+  color: #a0a0a0;
+  font-size: 10px;
+}
+.offset span { color: #696969; }
+
+footer {
+  min-height: 14px;
+  color: #666;
+  font-size: 9px;
+  letter-spacing: .15px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+* { scrollbar-color: #414141 transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #414141; }
+::-webkit-scrollbar-thumb:hover { background: #666; }
+
+@media (max-height: 720px) {
+  .shell { gap: 8px; padding-top: 10px; padding-bottom: 8px; }
+  .appHeader { min-height: 32px; }
+  .brandIcon { width: 31px; height: 31px; flex-basis: 31px; }
+  .trackbar { min-height: 54px; padding: 6px 11px; }
+  .cover { width: 36px; height: 36px; flex-basis: 36px; }
+  .videoPanel, .lyricsPanel { padding: 11px 13px; }
+  .spotifyControls { gap: 6px; padding: 8px 13px; }
+  .spotifyTransport { min-height: 37px; }
+  .spotifyPlayButton { width: 36px; height: 36px; flex-basis: 36px; }
+  .sectionTitle { margin-bottom: 8px; }
+  .lyrics { gap: 12px; padding: 8px 6px; }
+  .lyrics p { font-size: 13px; }
+  .lyrics p.active { font-size: 16px; }
+}
+
+@media (max-width: 800px) {
+  .shell { gap: 12px; }
+  .content { gap: 12px; }
+  .leftColumn { gap: 12px; }
+  .lyricsPanel { min-height: 380px; }
+  .lyrics { min-height: 250px; }
+}
+
+@media (max-width: 480px) {
+  .shell { padding: 10px; }
+  .trackbar { padding: 8px 10px; }
+  .playing { font-size: 8px; }
+  .spotifyTransport { gap: 13px; }
+  .spotifyIconButton { width: 28px; }
+  .sectionTitle { gap: 6px; }
+  .lyricStatus { max-width: 48%; }
+}
+
+/* SpotiSync brand mark */
+.brandIcon { background: transparent; box-shadow: none; border-radius: 9px; overflow: hidden; }
+.brandIcon img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
